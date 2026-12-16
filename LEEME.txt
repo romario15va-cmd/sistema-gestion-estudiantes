@@ -1,0 +1,137 @@
+============================================================
+  SISTEMA DE GESTIÓN DE ESTUDIANTES
+  Guía de instalación y uso (Semanas 12 + 13 + 14)
+============================================================
+
+Este proyecto contiene TODO lo necesario para las prácticas
+de las semanas 12, 13 y 14:
+
+  - Backend Spring Boot (API REST completa)
+  - Frontend HTML + Bootstrap + JavaScript
+  - Script SQL de la base de datos
+  - Archivos listos para versionar con Git
+
+------------------------------------------------------------
+1. REQUISITOS PREVIOS
+------------------------------------------------------------
+- Windows 10/11
+- XAMPP (Apache + MySQL) instalado y funcionando
+- Java JDK 25 o superior  →  verifica con:  java -version
+- Visual Studio Code
+  - Extensión: Extension Pack for Java
+  - Extensión: Live Server
+- (Opcional pero recomendado) Maven
+
+------------------------------------------------------------
+2. PASOS DE INSTALACIÓN
+------------------------------------------------------------
+
+PASO 1 – Descomprimir
+  - Extrae el archivo .zip en una carpeta fácil de encontrar,
+    por ejemplo:  C:\proyectos\sistema-gestion-estudiantes
+
+PASO 2 – Iniciar XAMPP
+  - Abre el Panel de Control de XAMPP
+  - Inicia los servicios:  Apache  y  MySQL
+  - Debe aparecer en verde "Running"
+
+PASO 3 – Crear / importar la base de datos
+  - Abre el navegador en:  http://localhost/phpmyadmin
+  - Ve a la pestaña "Importar"
+  - Selecciona el archivo:  bd_estudiantes.sql
+  - Pulsa "Continuar" / "Importar"
+  - Verifica que aparezca la base "bd_estudiantes"
+    y la tabla "estudiantes" con 2 registros de prueba
+
+PASO 4 – Configurar la contraseña de MySQL
+  - Abre el archivo:
+    backend\src\main\resources\application.properties
+  - Busca la línea:
+      spring.datasource.password=TU_CONTRASEÑA
+  - Cámbiala por la contraseña real de tu usuario root
+    (si no pusiste contraseña en XAMPP, déjala vacía:
+     spring.datasource.password= )
+
+PASO 5 – Ejecutar el backend (Spring Boot)
+  - Abre la carpeta "backend" en Visual Studio Code
+  - Abre el archivo:
+    src\main\java\com\universidad\estudiantes\EstudiantesApplication.java
+  - Pulsa el botón "Run" (▶) que aparece sobre el método main
+  - Espera a que aparezca el mensaje:
+      Started EstudiantesApplication
+  - La API estará en:  http://localhost:8080/api/estudiantes
+
+PASO 6 – Ejecutar el frontend
+  - Abre la carpeta "frontend-estudiantes" en VS Code
+  - Clic derecho sobre index.html → "Open with Live Server"
+  - Se abrirá automáticamente el navegador
+  - Debes ver el formulario y la tabla con los estudiantes
+
+------------------------------------------------------------
+3. CÓMO PROBAR QUE TODO FUNCIONA
+------------------------------------------------------------
+1. La tabla debe mostrar los 2 estudiantes de prueba.
+2. Completa el formulario y pulsa "Registrar".
+3. Debe aparecer un mensaje verde y la nueva fila en la tabla.
+4. Prueba los botones "Editar" y "Eliminar".
+5. En phpMyAdmin verifica que los cambios se guardaron
+   en la tabla estudiantes.
+
+------------------------------------------------------------
+4. ERRORES MÁS COMUNES Y SOLUCIONES
+------------------------------------------------------------
+
+ERROR: "Access denied for user 'root'@'localhost'"
+  → La contraseña en application.properties es incorrecta.
+    Verifica la contraseña de root en XAMPP.
+
+ERROR: "Communications link failure" / "Connection refused"
+  → MySQL no está iniciado. Abre XAMPP y pulsa Start en MySQL.
+
+ERROR: Puerto 8080 ocupado
+  → Cierra cualquier otra aplicación que use el puerto 8080
+    (otra instancia de Spring Boot, Tomcat, etc.).
+
+ERROR: "blocked by CORS policy"
+  → Asegúrate de que el frontend se abre con Live Server
+    (puerto 5500) y no abriendo el archivo directamente.
+    El backend ya tiene @CrossOrigin configurado.
+
+ERROR: Página en blanco o tabla vacía con error en Console
+  → Abre F12 → pestaña Console.
+    Si dice "Failed to fetch" → el backend no está corriendo.
+    Inicia primero el backend y luego recarga el frontend.
+
+ERROR: "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  → El backend no está escuchando en el puerto 8080.
+    Revisa la consola de Spring Boot.
+
+ERROR: 500 Internal Server Error al registrar
+  → Suele ser porque el DNI o el correo ya existen
+    (son únicos). Usa un DNI y correo diferentes.
+
+------------------------------------------------------------
+5. PREPARACIÓN PARA SEMANA 14 (Git + GitHub)
+------------------------------------------------------------
+Una vez que el proyecto funcione localmente:
+
+1. Abre la carpeta raíz (sistema-gestion-estudiantes) en VS Code
+2. Abre la terminal integrada
+3. Ejecuta los comandos de la guía de Semana 14:
+     git init
+     git add .
+     git commit -m "Version inicial del sistema de estudiantes"
+     ...
+
+El archivo .gitignore ya está incluido para no subir
+carpetas target/, contraseñas, etc.
+
+------------------------------------------------------------
+6. NOTAS IMPORTANTES
+------------------------------------------------------------
+- Nunca subas la contraseña real de MySQL a GitHub.
+- Usa siempre datos de prueba ficticios.
+- Guarda una copia de seguridad del proyecto antes de
+  hacer cambios grandes.
+
+¡Éxito con la práctica!

@@ -1,0 +1,36 @@
+# Archivos del sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/
+mvnw
+mvnw.cmd
+backend/src/main/java/com/universidad/estudiantes/oracleJdk-27/
+
+# Logs
+*.log
+
+# Variables y secretos (NUNCA subir contraseñas)
+.env
+.env.*
+application-local.properties
+**/application-local.properties
+
+# Dependencias o archivos temporales
+node_modules/
+tmp/
+temp/
+*.tmp
+
+# Compilados y empaquetados
+*.zip
+!sistema-gestion-estudiantes.zip
